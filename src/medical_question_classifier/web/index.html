@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تجربة محلية لتصنيف الأسئلة الطبية العربية باستخدام ثلاثة نماذج BERT.">
+  <title>مصنّف الأسئلة الطبية العربية</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="/" aria-label="الصفحة الرئيسية">
+        <span class="mark" aria-hidden="true">+</span>
+        <span>مصنّف الأسئلة الطبية</span>
+      </a>
+      <span class="version" dir="ltr">v1.0.0</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>تصنيف الأسئلة<br class="desktop-break"> الطبية العربية</h1>
+      <p>اكتب سؤالاً بالعربي لتعرف الفئة الطبية الأقرب إليه.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="question-label">
+        <form id="question-form">
+          <label for="question" id="question-label">نص السؤال</label>
+          <textarea id="question" rows="5" maxlength="2000" required placeholder="مثلاً، ليش بشوف ضباب بعيني بعد القراءة؟"></textarea>
+          <div class="input-meta">
+            <span>النص يُعالَج على جهازك.</span>
+            <bdi id="count">0 / 2000</bdi>
+          </div>
+          <div class="examples">
+            <span>جرّب مثالاً</span>
+            <button type="button" class="chip" data-example="ليش بشوف ضباب بعيني بعد القراءة؟">العيون</button>
+            <button type="button" class="chip" data-example="ليش بتنزل دم من اللثة لما أفرشي أسناني؟">الأسنان</button>
+            <button type="button" class="chip" data-example="صار عندي سعال متكرر مع ضيق تنفس وقت المشي، شو ممكن يكون السبب؟">التنفّس</button>
+          </div>
+          <div class="actions">
+            <button class="primary" id="submit" type="submit" disabled>صنّف السؤال <span aria-hidden="true">←</span></button>
+            <button class="clear" id="clear" type="button">مسح</button>
+          </div>
+          <p id="status" role="status">جارٍ التحقق من ملفات النماذج…</p>
+        </form>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-heading" aria-busy="false">
+        <h2 id="result-heading">نتيجة التصنيف</h2>
+        <div id="empty" class="result-placeholder">
+          <div class="result-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p>بتظهر النتيجة هون بعد التصنيف.</p>
+        </div>
+        <div id="result" hidden>
+          <div class="top-result">
+            <span>الفئة المتوقعة</span>
+            <strong id="top-category"></strong>
+            <bdi id="top-probability"></bdi>
+          </div>
+          <details id="details" open>
+            <summary>درجات الفئات <span>متوسط النماذج الثلاثة</span></summary>
+            <ol id="scores"></ol>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="shell footer">
+    <span>مشروع Amjad Hamoda · لتصنيف النصوص، وليس للتشخيص الطبي</span>
+    <a href="https://www.kaggle.com/competitions/arabic-medical-question-classification-fite-nlp-2026/" target="_blank" rel="noopener noreferrer">مسابقة Kaggle ↗</a>
+  </footer>
+</body>
+</html>

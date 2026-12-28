@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medical-question-classifier"
+version = "1.0.0"
+description = "Local Arabic medical question classification using a fine-tuned BERT ensemble"
+readme = "README.md"
+license-files = ["LICENSE", "THIRD_PARTY.md", "licenses/*.txt"]
+requires-python = ">=3.11,<3.13"
+authors = [{name = "Amjad Hamoda"}]
+dependencies = [
+  "torch==2.16.0",
+  "transformers==5.27.1",
+  "arabert==1.0.1",
+]
+
+[project.scripts]
+medical-question-classifier = "medical_question_classifier.app:main"
+
+[project.urls]
+Competition = "https://www.kaggle.com/competitions/arabic-medical-question-classification-fite-nlp-2026/"
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+medical_question_classifier = ["web/*"]
